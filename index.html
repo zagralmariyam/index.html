@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Screen 1: Initial Lock Screen */
+        #screen1 {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .lock-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        .lock-text {
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .unlock-btn {
+            padding: 20px 60px;
+            font-size: 24px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.7);
+        }
+
+        /* Screen 2: Loading */
+        #screen2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .loading-text {
+            font-size: 36px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 400px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 15px;
+        }
+
+        .loading-message {
+            font-size: 20px;
+            color: #ffd1dc;
+            font-style: italic;
+        }
+
+        /* Screen 3: Puzzle */
+        #screen3 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .puzzle-title {
+            font-size: 38px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .puzzle-question {
+            font-size: 24px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .puzzle-input {
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: 3px solid white;
+            margin-bottom: 20px;
+            width: 300px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            padding: 15px 50px;
+            font-size: 20px;
+            background: white;
+            color: #fa709a;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #fff;
+            opacity: 0.8;
+        }
+
+        /* Screen 4: Memory Lane */
+        #screen4 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .memory-card {
+            background: white;
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .memory-title {
+            font-size: 28px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .memory-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .next-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Screen 5: Final Question */
+        #screen5 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .final-heart {
+            font-size: 150px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .final-question {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+        }
+
+        .final-message {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 30px;
+        }
+
+        .choice-btn {
+            padding: 20px 60px;
+            font-size: 26px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .yes-choice {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .yes-choice:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .no-choice {
+            background: #ddd;
+            color: #666;
+            position: relative;
+        }
+
+        /* Screen 6: Celebration */
+        #screen6 {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #ff6b6b 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .celebration-container {
+            max-width: 700px;
+        }
+
+        .big-emoji {
+            font-size: 120px;
+            margin-bottom: 20px;
+        }
+
+        .celebration-title {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .celebration-message {
+            font-size: 24px;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .final-heart-emoji {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        .firework {
+            position: fixed;
+            font-size: 40px;
+            animation: firework 1.5s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-300px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lock-text { font-size: 24px; }
+            .unlock-btn { font-size: 20px; padding: 15px 40px; }
+            .progress-bar { width: 90%; }
+            .puzzle-title { font-size: 28px; }
+            .puzzle-question { font-size: 20px; }
+            .final-question { font-size: 32px; }
+            .choice-buttons { flex-direction: column; }
+            .celebration-title { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen 1: Lock Screen -->
+    <div id="screen1" class="screen active">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Someone has a special message for you...</div>
+        <button class="unlock-btn" onclick="unlockMessage()">Unlock Message</button>
+    </div>
+
+    <!-- Screen 2: Loading -->
+    <div id="screen2" class="screen">
+        <div class="loading-text">Preparing something special...</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="loading-message" id="loadingMsg">Gathering memories...</div>
+    </div>
+
+    <!-- Screen 3: Puzzle -->
+    <div id="screen3" class="screen">
+        <div class="puzzle-title">🧩 Quick Puzzle!</div>
+        <div class="puzzle-question">
+            Before we continue, answer this:<br><br>
+            <strong>What makes your heart beat faster every time we're together?</strong><br>
+            (Hint: It's a 4-letter word that describes what I feel for you ❤️)
+        </div>
+        <input type="text" class="puzzle-input" id="puzzleAnswer" placeholder="Type your answer...">
+        <br>
+        <button class="submit-btn" onclick="checkPuzzle()">Submit</button>
+        <div class="hint">💡 Think about the most beautiful feeling in the world...</div>
+    </div>
+
+    <!-- Screen 4: Memory Lane -->
+    <div id="screen4" class="screen">
+        <div class="memory-card">
+            <div class="memory-title">💭 Do you remember?</div>
+            <div class="memory-text" id="memoryText"></div>
+        </div>
+        <button class="next-btn" onclick="nextMemory()">Next Memory ➡️</button>
+    </div>
+
+    <!-- Screen 5: The Big Question -->
+    <div id="screen5" class="screen">
+        <div class="final-heart">💖</div>
+        <div class="final-question">Will You Be My Valentine?</div>
+        <div class="final-message">
+            Every moment with you is magical. You make me smile, you make me laugh, 
+            and you make my life so much better. I can't imagine this special day without you.
+        </div>
+        <div class="choice-buttons">
+            <button class="choice-btn yes-choice" onclick="sayYes()">YES! 💕</button>
+            <button class="choice-btn no-choice" id="noButton">No</button>
+        </div>
+    </div>
+
+    <!-- Screen 6: Celebration -->
+    <div id="screen6" class="screen">
+        <div class="celebration-container">
+            <div class="big-emoji">🎉</div>
+            <div class="celebration-title">YOU SAID YES!</div>
+            <div class="celebration-message">
+                <div class="final-heart-emoji">❤️💕💖</div>
+                This is the happiest moment of my life! Thank you for making me the luckiest 
+                person in the world. I promise to cherish every moment we spend together, 
+                to make you smile every day, and to love you with all my heart.
+                <div class="final-heart-emoji">💑</div>
+                <strong style="font-size: 28px; color: #ff6b6b;">
+                    Happy Valentine's Day, My Love! 💝
+                </strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        let memoryIndex = 0;
+        let noButtonClicks = 0;
+
+        const memories = [
+            "The first time I saw you, my heart knew you were special. Your smile lit up the entire room.",
+            "Every conversation with you feels like coming home. You just get me in a way no one else does.",
+            "Your laugh is my favorite sound in the world. I find myself trying to make you smile just to hear it.",
+            "The way you care about the little things reminds me why I fell for you in the first place."
+        ];
+
+        function unlockMessage() {
+            switchScreen(2);
+            startLoading();
+        }
+
+        function startLoading() {
+            const messages = [
+                "Gathering memories...",
+                "Collecting moments...",
+                "Preparing emotions...",
+                "Almost ready...",
+                "Just a moment..."
+            ];
+            
+            let progress = 0;
+            let msgIndex = 0;
+            
+            const interval = setInterval(() => {
+                progress += 20;
+                document.getElementById('progressFill').style.width = progress + '%';
+                document.getElementById('loadingMsg').textContent = messages[msgIndex];
+                msgIndex++;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => switchScreen(3), 500);
+                }
+            }, 800);
+        }
+
+        function checkPuzzle() {
+            const answer = document.getElementById('puzzleAnswer').value.toLowerCase().trim();
+            
+            if (answer === 'love' || answer === 'you' || answer === 'us') {
+                switchScreen(4);
+                showMemory();
+            } else {
+                alert('💭 Hmm, think about what we share together... Try again!');
+            }
+        }
+
+        function showMemory() {
+            if (memoryIndex < memories.length) {
+                document.getElementById('memoryText').textContent = memories[memoryIndex];
+            }
+        }
+
+        function nextMemory() {
+            memoryIndex++;
+            if (memoryIndex < memories.length) {
+                showMemory();
+            } else {
+                switchScreen(5);
+                setupNoButton();
+            }
+        }
+
+        function setupNoButton() {
+            const noBtn = document.getElementById('noButton');
+            
+            noBtn.addEventListener('mouseenter', function() {
+                moveNoButton();
+            });
+            
+            noBtn.addEventListener('click', function() {
+                moveNoButton();
+            });
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('noButton');
+            noButtonClicks++;
+            
+            const messages = [
+                "Wait...",
+                "Think again!",
+                "Are you sure?",
+                "Really??",
+                "Noooo!",
+                "Please? 🥺",
+                "Don't do this!",
+                "I'm disappearing..."
+            ];
+            
+            if (noButtonClicks < messages.length) {
+                noBtn.textContent = messages[noButtonClicks];
+            }
+            
+            // Move button randomly
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Make it smaller each time
+            const newSize = Math.max(12, 26 - noButtonClicks * 2);
+            noBtn.style.fontSize = newSize + 'px';
+            noBtn.style.padding = Math.max(5, 20 - noButtonClicks * 2) + 'px ' + 
+                                  Math.max(10, 60 - noButtonClicks * 5) + 'px';
+            
+            // After 8 attempts, hide it
+            if (noButtonClicks >= 8) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function sayYes() {
+            switchScreen(6);
+            createFireworks();
+        }
+
+        function createFireworks() {
+            const emojis = ['🎉', '🎊', '💖', '💕', '❤️', '💝', '✨', '⭐', '🌟'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    firework.style.left = Math.random() * window.innerWidth + 'px';
+                    firework.style.top = window.innerHeight + 'px';
+                    document.body.appendChild(firework);
+                    
+                    setTimeout(() => firework.remove(), 1500);
+                }, i * 100);
+            }
+        }
+
+        function switchScreen(screenNum) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('screen' + screenNum).classList.add('active');
+            currentScreen = screenNum;
+        }
+    </script>
+</body>
+</html>
